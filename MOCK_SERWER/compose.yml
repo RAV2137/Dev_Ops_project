@@ -1,0 +1,15 @@
+name: mock-server-project
+
+services: 
+  mock-server: 
+    image: mock-server:1.0 
+    container_name: mock-server
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    ports:
+      - "8000:8000"
+
+    restart: unless-stopped
