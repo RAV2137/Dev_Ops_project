@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mock-server
+  namespace: mock-server
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: mock-server
+
+  template:
+    metadata:
+      labels:
+        app: mock-server
+
+    spec:
+      containers:
+        - name: mock-server
+        
+          image: ghcr.io/YOUR_GITHUB_USERNAME/mock-server:latest
+
+          ports:
+            - containerPort: 8000
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "64Mi"
+
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 3
+            periodSeconds: 5
+
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 10
