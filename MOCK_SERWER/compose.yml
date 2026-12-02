@@ -1,15 +1,19 @@
 name: mock-server-project
 
-services: 
-  mock-server: 
-    image: mock-server:1.0 
+services:
+  mock-server:
+    image: ${REGISTRY}/${IMAGE_OWNER}/${IMAGE_NAME}:${IMAGE_TAG:-latest}
+
     container_name: mock-server
 
     build:
       context: .
       dockerfile: Dockerfile
 
+      args:
+        SOURCE_REPOSITORY: https://github.com/${IMAGE_OWNER}/Dev_Ops_project
+
     ports:
-      - "8000:8000"
+      - "${APP_PORT:-8000}:8000"
 
     restart: unless-stopped

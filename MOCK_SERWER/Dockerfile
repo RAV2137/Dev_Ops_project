@@ -13,4 +13,4 @@ CMD python -c "import urllib.request as r; \
 r.urlopen('http://localhost:8080/', timeout=2)"
 CMD ["python", "server_mock_http.py"]
 
-LABEL org.opencontainers.image.source="https://github.com/RAV2137/Dev_Ops_project/"
+LABEL org.opencontainers.image.source="${SOURCE_REPOSITORY}"
