@@ -4,6 +4,11 @@ on:
   push:
     branches:
       - main
+    paths:
+      - 'MOCK_SERWER/app/**'
+      - 'MOCK_SERWER/Dockerfile'
+      - 'MOCK_SERWER/requirements.txt'
+      - '.github/workflows/docker-image.yml'
 
 permissions:
   contents: read
