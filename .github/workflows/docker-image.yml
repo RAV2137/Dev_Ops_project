@@ -11,7 +11,7 @@ permissions:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: mock-server
+  IMAGE_NAME: rav2137
 
 jobs:
   build:
@@ -35,5 +35,5 @@ jobs:
           file: ./MOCK_SERWER/Dockerfile
           push: true
           tags: |
-            ghcr.io/${{ github.repository_owner }}/mock-server:latest
-            ghcr.io/${{ github.repository_owner }}/mock-server:${{ github.sha }}
+            ghcr.io/${{ env.IMAGE_NAME }}/mock-server:latest
+            ghcr.io/${{ env.IMAGE_NAME }}/mock-server:${{ github.sha }}
