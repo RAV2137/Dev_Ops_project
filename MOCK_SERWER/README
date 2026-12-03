@@ -1,0 +1,95 @@
+# Mock Server Quick Reference
+
+## Application
+
+The Mock Server is a containerized Python application designed to run as a workload in the K3s cluster. Docker is used to build the application image, while GitHub Actions automates image publishing to GitHub Container Registry (GHCR).
+
+## Build Docker image
+
+Run from the `MOCK_SERWER` directory:
+
+```bash
+docker build -t mock-server:dev .
+```
+
+## Run locally
+
+```bash
+docker run -d \
+  --name mock-server \
+  -p 8000:8000 \
+  mock-server:dev
+```
+
+Adjust the port according to the application's configuration.
+
+## Inspect container
+
+```bash
+docker ps
+docker logs -f mock-server
+```
+
+## Stop container
+
+```bash
+docker stop mock-server
+docker rm mock-server
+```
+
+## GitHub Actions
+
+The Docker Image CI workflow automatically builds and publishes the image when changes are pushed to the `main` branch.
+
+The workflow is triggered by changes to:
+
+- `MOCK_SERWER/app/`
+- `MOCK_SERWER/Dockerfile`
+- `MOCK_SERWER/requirements.txt`
+- `.github/workflows/docker-image.yml`
+
+## Image registry
+
+Images are published to GitHub Container Registry (GHCR). The workflow generates two image tags:
+
+```text
+ghcr.io/<owner>/mock-server:latest
+ghcr.io/<owner>/mock-server:<commit-sha>
+```
+
+## Pull image
+
+```bash
+docker pull ghcr.io/<owner>/mock-server:latest
+```
+
+## Deploy to K3s
+
+Kubernetes manifests are maintained separately in the `kubernetes/app/` directory.
+
+Apply manifests:
+
+```bash
+kubectl apply -f kubernetes/app/
+```
+
+Inspect deployment:
+
+```bash
+kubectl get pods -n mock-server
+kubectl get services -n mock-server
+```
+
+## Test application
+
+Forward the application port:
+
+```bash
+kubectl port-forward -n mock-server deployment/mock-server 8000:8000
+```
+
+Access the application at `http://localhost:8000`.
+
+## Persistent deployment
+
+The application deployment is managed through Kubernetes manifests and can be updated independently of the application source code.
