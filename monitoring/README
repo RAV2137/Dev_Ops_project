@@ -1,44 +1,90 @@
-Monitoring Stack – Local Testing
+# Monitoring Quick Reference
 
-Local monitoring environment used to test Prometheus, Node Exporter and Grafana before deployment to the K3s cluster.
+## Architecture
 
-Components
-Prometheus – metrics collection and storage.
-Node Exporter – exposes host system metrics.
-Grafana – metrics visualization and dashboards.
-Configuration
-Prometheus scrape configuration: prometheus/prometheus.yml
-Grafana datasource provisioning: grafana/provisioning/datasources/
-Grafana dashboard provisioning: grafana/provisioning/dashboards/
-Dashboard definitions: grafana/dashboards/
-Run
+The local monitoring stack consists of three components:
 
-Start the monitoring stack:
+- **Prometheus** – collects and stores metrics.
+- **Node Exporter** – exposes host system metrics.
+- **Grafana** – visualizes metrics using dashboards.
 
-bash
+## Start monitoring stack
+
+```bash
 docker compose up -d
-
-
-Check containers:
-
-bash
 docker compose ps
+```
 
+## Stop monitoring stack
 
-View logs:
-
-bash
-docker compose logs -f
-
-Access
-Grafana: http://localhost:3000
-Prometheus: http://localhost:9090
-
-Grafana credentials are configured through environment variables in compose.yml.
-
-Stop
-bash
+```bash
 docker compose down
+```
 
+## Access services
 
-Persistent metrics and Grafana data are stored in Docker volumes.
+- **Grafana:** `http://localhost:3000`
+- **Prometheus:** `http://localhost:9090`
+- **Node Exporter:** `http://localhost:9100/metrics`
+
+## Prometheus configuration
+
+The Prometheus configuration file is `prometheus/prometheus.yml`. It defines scrape intervals and monitoring targets.
+
+Check configuration:
+
+```bash
+docker compose exec prometheus promtool check config /etc/prometheus/prometheus.yml
+```
+
+## Grafana provisioning
+
+Grafana automatically loads configuration from the `provisioning` directory:
+
+- `grafana/provisioning/datasources/prometheus.yml` – Prometheus data source.
+- `grafana/provisioning/dashboards/dashboards.yml` – dashboard providers.
+- `grafana/dashboards/node-exporter/` – dashboard JSON files.
+
+Restart Grafana after configuration changes:
+
+```bash
+docker compose restart grafana
+```
+
+## Inspect logs
+
+```bash
+docker compose logs -f prometheus
+docker compose logs -f grafana
+docker compose logs -f node-exporter
+```
+
+## Check Prometheus targets
+
+Open `http://localhost:9090/targets`. All configured targets should report `UP`.
+
+## Query metrics
+
+Example PromQL queries:
+
+```promql
+up
+node_cpu_seconds_total
+node_memory_MemAvailable_bytes
+```
+
+## Persistent data
+
+Prometheus metrics and Grafana configuration are stored in Docker volumes.
+
+Remove containers:
+
+```bash
+docker compose down
+```
+
+Remove containers and persistent data:
+
+```bash
+docker compose down -v
+```
