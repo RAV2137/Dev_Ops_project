@@ -1,0 +1,9 @@
+---
+- name: Deploy Mock Server manifests
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../../kubernetes/mock-server/"
+    dest: /var/lib/rancher/k3s/server/manifests/mock-server/
+    owner: root
+    group: root
+    mode: "0644"
+    directory_mode: "0755"
