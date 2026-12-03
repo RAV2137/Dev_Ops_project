@@ -1,0 +1,44 @@
+Monitoring Stack – Local Testing
+
+Local monitoring environment used to test Prometheus, Node Exporter and Grafana before deployment to the K3s cluster.
+
+Components
+Prometheus – metrics collection and storage.
+Node Exporter – exposes host system metrics.
+Grafana – metrics visualization and dashboards.
+Configuration
+Prometheus scrape configuration: prometheus/prometheus.yml
+Grafana datasource provisioning: grafana/provisioning/datasources/
+Grafana dashboard provisioning: grafana/provisioning/dashboards/
+Dashboard definitions: grafana/dashboards/
+Run
+
+Start the monitoring stack:
+
+bash
+docker compose up -d
+
+
+Check containers:
+
+bash
+docker compose ps
+
+
+View logs:
+
+bash
+docker compose logs -f
+
+Access
+Grafana: http://localhost:3000
+Prometheus: http://localhost:9090
+
+Grafana credentials are configured through environment variables in compose.yml.
+
+Stop
+bash
+docker compose down
+
+
+Persistent metrics and Grafana data are stored in Docker volumes.

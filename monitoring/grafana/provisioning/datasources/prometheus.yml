@@ -1,0 +1,13 @@
+# This allows Grafana to automatically connect to Prometheus.
+aapiVersion: 1
+
+datasources:
+  - name: Prometheus
+    uid: prometheus
+    version: 1
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    editable: true
+
