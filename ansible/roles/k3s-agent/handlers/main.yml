@@ -1,0 +1,6 @@
+---
+
+- name: Restart K3s Agent
+  ansible.builtin.systemd:
+    name: k3s-agent
+    state: restarted

@@ -1,0 +1,18 @@
+---
+- name: Install K3s Server
+  hosts: k3s_servers
+  become: true
+
+  roles:
+    - k3s-server
+
+- name: Install K3s Agents
+  hosts: k3s_agents
+  become: true
+
+  vars:
+    k3s_server_url: "https://{{ hostvars[groups['k3s_servers'][0]].ansible_host }}:6443"
+    k3s_token: "{{ hostvars[groups['k3s_servers'][0]].k3s_token }}"
+
+  roles:
+    - k3s-agents

@@ -1,0 +1,11 @@
+write-kubeconfig-mode: "0644"
+
+tls-san:
+  - "127.0.0.1"
+  - "localhost"
+
+https-listen-port: 6443
+
+# Cluster network isolation (prevents conflicts with home Wi-Fi/LAN)
+cluster-cidr: "10.42.0.0/16"
+service-cidr: "10.43.0.0/16"

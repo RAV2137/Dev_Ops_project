@@ -1,0 +1,7 @@
+---
+ansible_host: 192.168.20.11
+
+server_number: 2
+server_role: k3s_agent
+
+k3s_server_ip: 192.168.10.11
