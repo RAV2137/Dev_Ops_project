@@ -9,7 +9,7 @@
 
 - name: Deploy K3s Agent configuration
   ansible.builtin.template:
-    src: config.yaml.j2
+    src: config.yml
     dest: /etc/rancher/k3s/config.yaml
     owner: root
     group: root

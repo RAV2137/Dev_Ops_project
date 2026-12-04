@@ -15,4 +15,4 @@
     k3s_token: "{{ hostvars[groups['k3s_servers'][0]].k3s_token }}"
 
   roles:
-    - k3s-agents
+    - k3s-agent

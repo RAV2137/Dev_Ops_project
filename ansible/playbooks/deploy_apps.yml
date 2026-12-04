@@ -1,6 +1,6 @@
 ---
 - name: Deploy applications to K3s
-  hosts: k3s_server
+  hosts: k3s_servers
   become: true
 
   roles:
