@@ -1,2 +1,11 @@
 ansible_become: true
 ansible_python_interpreter: /usr/bin/python3
+
+
+prometheus_port: 9090
+node_exporter_port: 9100
+
+prometheus_scrape_interval: 15s
+prometheus_evaluation_interval: 15s
+
+prometheus_host: "{{ hostvars[groups['monitorservers'][0]]['ansible_host'] }}"

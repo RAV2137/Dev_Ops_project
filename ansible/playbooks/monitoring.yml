@@ -1,0 +1,11 @@
+- name: install monitoring stack
+  hosts: monitorservers
+  become: yes
+  roles:
+  - prometheus
+  - grafana
+- name: install node-exporter
+  hosts: nodeservers
+  become: yes
+  roles:
+  - node-exporter
